@@ -10,13 +10,17 @@
     <item algoitem="VARIABLES" code="100#declarationsvariables">
         <item algoitem="diametre EST_DU_TYPE NOMBRE" code="1#NOMBRE#diametre" />
         <item algoitem="ecart EST_DU_TYPE NOMBRE" code="1#NOMBRE#ecart" />
+        <item algoitem="capacite EST_DU_TYPE NOMBRE" code="1#NOMBRE#capacite" />
         <item algoitem="petites EST_DU_TYPE NOMBRE" code="1#NOMBRE#petites" />
         <item algoitem="grandes EST_DU_TYPE NOMBRE" code="1#NOMBRE#grandes" />
+        <item algoitem="perdues EST_DU_TYPE NOMBRE" code="1#NOMBRE#perdues" />
     </item>
     <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
         <item algoitem="ecart PREND_LA_VALEUR 50" code="5#ecart#50#pasliste" />
+        <item algoitem="capacite PREND_LA_VALEUR 8" code="5#capacite#8#pasliste" />
         <item algoitem="petites PREND_LA_VALEUR 0" code="5#petites#0#pasliste" />
         <item algoitem="grandes PREND_LA_VALEUR 0" code="5#grandes#0#pasliste" />
+        <item algoitem="perdues PREND_LA_VALEUR 0" code="5#perdues#0#pasliste" />
         <item algoitem="AFFICHER &quot;Diamètre en mm (40 ou 70), 0 pour terminer&quot;" code="4#Diamètre en mm (40 ou 70), 0 pour terminer#1" />
         <item algoitem="LIRE diametre" code="2#diametre#pasliste" />
         <item algoitem="TANT_QUE (diametre!=0) FAIRE" code="15#diametre!=0">
@@ -29,7 +33,22 @@
                     <item algoitem="FIN_SI" code="8#finsi" />
                     <item algoitem="SINON" code="9#sinon">
                         <item algoitem="DEBUT_SINON" code="10#debutsinon" />
-                        <item algoitem="grandes PREND_LA_VALEUR grandes+1" code="5#grandes#grandes+1#pasliste" />
+                        <item algoitem="SI (grandes&lt;capacite) ALORS" code="6#grandes&lt;capacite">
+                            <item algoitem="DEBUT_SI" code="7#debutsi" />
+                            <item algoitem="grandes PREND_LA_VALEUR grandes+1" code="5#grandes#grandes+1#pasliste" />
+                            <item algoitem="SI (grandes==capacite) ALORS" code="6#grandes==capacite">
+                                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                                <item algoitem="AFFICHER &quot;Le bac arrière est plein.&quot;" code="4#Le bac arrière est plein.#1" />
+                                <item algoitem="FIN_SI" code="8#finsi" />
+                            </item>
+                            <item algoitem="FIN_SI" code="8#finsi" />
+                            <item algoitem="SINON" code="9#sinon">
+                                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                                <item algoitem="perdues PREND_LA_VALEUR perdues+1" code="5#perdues#perdues+1#pasliste" />
+                                <item algoitem="AFFICHER &quot;Grande balle perdue.&quot;" code="4#Grande balle perdue.#1" />
+                                <item algoitem="FIN_SINON" code="11#finsinon" />
+                            </item>
+                        </item>
                         <item algoitem="FIN_SINON" code="11#finsinon" />
                     </item>
                 </item>
@@ -45,8 +64,10 @@
         </item>
         <item algoitem="AFFICHER &quot;Petites balles : &quot;" code="4#Petites balles : #0" />
         <item algoitem="AFFICHER petites" code="3#petites#1#pasliste" />
-        <item algoitem="AFFICHER &quot;Grandes balles : &quot;" code="4#Grandes balles : #0" />
+        <item algoitem="AFFICHER &quot;Grandes balles gardées : &quot;" code="4#Grandes balles gardées : #0" />
         <item algoitem="AFFICHER grandes" code="3#grandes#1#pasliste" />
+        <item algoitem="AFFICHER &quot;Grandes balles perdues : &quot;" code="4#Grandes balles perdues : #0" />
+        <item algoitem="AFFICHER perdues" code="3#perdues#1#pasliste" />
     </item>
     <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
 </Algo>
