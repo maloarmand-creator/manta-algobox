@@ -21,13 +21,22 @@
         <item algoitem="LIRE diametre" code="2#diametre#pasliste" />
         <item algoitem="TANT_QUE (diametre!=0) FAIRE" code="15#diametre!=0">
             <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
-            <item algoitem="SI (diametre&lt;ecart) ALORS" code="6#diametre&lt;ecart">
+            <item algoitem="SI (diametre==40 OU diametre==70) ALORS" code="6#diametre==40 OU diametre==70">
                 <item algoitem="DEBUT_SI" code="7#debutsi" />
-                <item algoitem="petites PREND_LA_VALEUR petites+1" code="5#petites#petites+1#pasliste" />
+                <item algoitem="SI (diametre&lt;ecart) ALORS" code="6#diametre&lt;ecart">
+                    <item algoitem="DEBUT_SI" code="7#debutsi" />
+                    <item algoitem="petites PREND_LA_VALEUR petites+1" code="5#petites#petites+1#pasliste" />
+                    <item algoitem="FIN_SI" code="8#finsi" />
+                    <item algoitem="SINON" code="9#sinon">
+                        <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                        <item algoitem="grandes PREND_LA_VALEUR grandes+1" code="5#grandes#grandes+1#pasliste" />
+                        <item algoitem="FIN_SINON" code="11#finsinon" />
+                    </item>
+                </item>
                 <item algoitem="FIN_SI" code="8#finsi" />
                 <item algoitem="SINON" code="9#sinon">
                     <item algoitem="DEBUT_SINON" code="10#debutsinon" />
-                    <item algoitem="grandes PREND_LA_VALEUR grandes+1" code="5#grandes#grandes+1#pasliste" />
+                    <item algoitem="AFFICHER &quot;Diamètre ignoré. Taper 40, 70 ou 0.&quot;" code="4#Diamètre ignoré. Taper 40, 70 ou 0.#1" />
                     <item algoitem="FIN_SINON" code="11#finsinon" />
                 </item>
             </item>
