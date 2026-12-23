@@ -32,3 +32,7 @@ Les sources demandées sont dans `src/tri.algo` et `src/comparaison.algo`. Les f
 Saisir successivement `40 70 70 40 70 70 70 40 70 70 70 70 40 70 0`, en validant chaque valeur. Le bac arrière se remplit à la 11e balle. Les balles 12 et 14 sont perdues. La 13e mesure 40 mm et reste à bord. Le résultat attendu est de 12 sur 14, soit 85,7 %.
 
 J’ai supposé que le bac des petites balles ne se remplit pas pendant l’essai. La simulation commence à l’entrée des rails et ne modélise ni le déplacement du bateau ni la capture sur l’eau.
+
+## Vérification
+
+Les [essais détaillés](tests/essais.md) permettent de retrouver les résultats. Le tag `v1.0` identifie la version du TP. Pour retrouver cette version après un clonage, utiliser `git switch --detach v1.0`.
