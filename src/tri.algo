@@ -14,6 +14,9 @@
         <item algoitem="petites EST_DU_TYPE NOMBRE" code="1#NOMBRE#petites" />
         <item algoitem="grandes EST_DU_TYPE NOMBRE" code="1#NOMBRE#grandes" />
         <item algoitem="perdues EST_DU_TYPE NOMBRE" code="1#NOMBRE#perdues" />
+        <item algoitem="total EST_DU_TYPE NOMBRE" code="1#NOMBRE#total" />
+        <item algoitem="gardees EST_DU_TYPE NOMBRE" code="1#NOMBRE#gardees" />
+        <item algoitem="taux EST_DU_TYPE NOMBRE" code="1#NOMBRE#taux" />
     </item>
     <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
         <item algoitem="ecart PREND_LA_VALEUR 50" code="5#ecart#50#pasliste" />
@@ -68,6 +71,25 @@
         <item algoitem="AFFICHER grandes" code="3#grandes#1#pasliste" />
         <item algoitem="AFFICHER &quot;Grandes balles perdues : &quot;" code="4#Grandes balles perdues : #0" />
         <item algoitem="AFFICHER perdues" code="3#perdues#1#pasliste" />
+        <item algoitem="gardees PREND_LA_VALEUR petites+grandes" code="5#gardees#petites+grandes#pasliste" />
+        <item algoitem="total PREND_LA_VALEUR gardees+perdues" code="5#total#gardees+perdues#pasliste" />
+        <item algoitem="AFFICHER &quot;Balles gardées : &quot;" code="4#Balles gardées : #0" />
+        <item algoitem="AFFICHER gardees" code="3#gardees#0#pasliste" />
+        <item algoitem="AFFICHER &quot; sur &quot;" code="4# sur #0" />
+        <item algoitem="AFFICHER total" code="3#total#1#pasliste" />
+        <item algoitem="SI (total&gt;0) ALORS" code="6#total&gt;0">
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem="taux PREND_LA_VALEUR round(1000*gardees/total)/10" code="5#taux#round(1000*gardees/total)/10#pasliste" />
+            <item algoitem="AFFICHER &quot;Part gardée : &quot;" code="4#Part gardée : #0" />
+            <item algoitem="AFFICHER taux" code="3#taux#0#pasliste" />
+            <item algoitem="AFFICHER &quot; %&quot;" code="4# %#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon">
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem="AFFICHER &quot;Aucune balle valide.&quot;" code="4#Aucune balle valide.#1" />
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
     </item>
     <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
 </Algo>
